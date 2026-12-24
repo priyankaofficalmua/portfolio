@@ -522,6 +522,55 @@ p {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
+  object-position: center 20%;
+}
+
+/* Client Reviews */
+.review-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .review-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.review-card {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.review-card__media {
+  background: #2b161c;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.review-card__media img {
+  width: 100%;
+  max-height: 480px;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+.review-card__body {
+  padding: 1.25rem 1.5rem;
+}
+
+.review-card__quote {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+  color: var(--text-charcoal);
+}
+
+.review-card__author {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-rose);
 }
 
 .gallery-badge {
@@ -701,6 +750,26 @@ p {
   margin: 1.25rem 0;
   display: grid;
   gap: 0.85rem;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent-rose);
+  border: 1px solid var(--border-subtle);
 }
 
 .contact-form {

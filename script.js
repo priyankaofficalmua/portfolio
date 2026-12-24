@@ -143,21 +143,40 @@
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
-  // 5. Contact form helper
+  // 5. Contact form -> pre-filled WhatsApp enquiry
   const enquiryForm = document.querySelector("[data-enquiry-form]");
   const formStatus = document.querySelector("[data-form-status]");
 
   if (enquiryForm && formStatus) {
     enquiryForm.addEventListener("submit", (event) => {
-      const action = enquiryForm.getAttribute("action") || "";
-      if (action.includes("REPLACE_WITH_FORM_ID")) {
-        event.preventDefault();
-        const name = enquiryForm.querySelector("[name='name']")?.value?.trim() || "Client";
-        const service = enquiryForm.querySelector("[name='service']")?.value || "Beauty Service";
-        const date = enquiryForm.querySelector("[name='event_date']")?.value || "upcoming date";
-        formStatus.textContent =
-          `Thank you, ${name}. Connect your Formspree/Netlify form endpoint to submit directly, or message Priyanka on WhatsApp for ${service} (${date}).`;
-      }
+      event.preventDefault();
+
+      const name = enquiryForm.querySelector("[name='name']")?.value?.trim() || "";
+      const contact = enquiryForm.querySelector("[name='contact']")?.value?.trim() || "";
+      const service = enquiryForm.querySelector("[name='service']")?.value?.trim() || "Beauty Service";
+      const date = enquiryForm.querySelector("[name='event_date']")?.value?.trim() || "Not specified";
+      const notes = enquiryForm.querySelector("[name='message']")?.value?.trim() || "None";
+
+      const lines = [
+        "Hi Priyanka, I would like to enquire about a booking.",
+        `Name: ${name}`,
+        `Contact: ${contact}`,
+        `Service: ${service}`,
+        `Date & Location: ${date}`,
+        `Notes: ${notes}`,
+      ];
+
+      const waUrl = `https://wa.me/918235425501?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+
+      formStatus.textContent = "";
+      const msg = document.createTextNode("Opening WhatsApp with your enquiry details. ");
+      const link = document.createElement("a");
+      link.href = waUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Click here if WhatsApp did not open.";
+      formStatus.append(msg, link);
     });
   }
 })();
